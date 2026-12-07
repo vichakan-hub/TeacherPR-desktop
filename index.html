@@ -3496,6 +3496,11 @@ td:first-child{
 
 }
 
+#tdRiskResultSection .td-risk-kpi-top{grid-template-columns:repeat(3,minmax(0,1fr));}
+#tdRiskResultSection .td-risk-kpi-five{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px;}
+#tdRiskResultSection .td-risk-kpi-resolution{grid-template-columns:minmax(0,1fr);margin-top:12px;}
+@media(max-width:1000px){#tdRiskResultSection .td-risk-kpi-five{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:720px){#tdRiskResultSection .td-risk-kpi-top,#tdRiskResultSection .td-risk-kpi-five{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}}
 /* ===== END TEACHER DASHBOARD RISK KPI ===== */
 
 /* =====================================================
@@ -18016,15 +18021,14 @@ style="
       <fieldset id="tdRiskFilterFields" disabled>
 
         <div class="td-risk-filter-grid">
+          <div class="td-risk-field full"><label for="tdRiskMode">รูปแบบการนับ</label><select id="tdRiskMode" class="std"><option value="cumulative">สะสมตามช่วงชั้น</option><option value="year">เฉพาะปีอ้างอิง</option><option value="history">ประวัติการสอนย้อนหลัง 3 ปี</option></select></div>
 
 
           <!-- ปีการศึกษา -->
 
           <div class="td-risk-field">
 
-            <label for="tdRiskYear">
-              ปีการศึกษา
-            </label>
+            <label for="tdRiskYear">ปีการศึกษาอ้างอิง</label>
 
             <select id="tdRiskYear" class="std">
 
@@ -18041,9 +18045,7 @@ style="
 
           <div class="td-risk-field">
 
-            <label for="tdRiskTerm">
-              ภาคเรียน
-            </label>
+            <label for="tdRiskTerm">ภาคเรียนอ้างอิง</label>
 
             <select id="tdRiskTerm" class="std">
             </select>
@@ -18051,6 +18053,8 @@ style="
           </div>
 
 
+          <div class="td-risk-field"><label for="tdRiskTeachingYear">ปีที่สอนจริง</label><select id="tdRiskTeachingYear" class="std"></select></div>
+          <div class="td-risk-field"><label for="tdRiskTeachingTerm">ภาคที่สอนจริง</label><select id="tdRiskTeachingTerm" class="std"></select></div>
           <!-- ระดับชั้น -->
 
           <div class="td-risk-field">
@@ -18178,17 +18182,18 @@ style="
     </div>
 
 
-    <div class="td-risk-kpi-grid">
+    <div class="td-risk-kpi-grid td-risk-kpi-top">
+      <div class="td-risk-kpi blue"><div class="td-risk-kpi-icon">📊</div><div class="td-risk-kpi-label">ผลการเรียนทั้งหมด</div><div id="tdRiskKpiReported" class="td-risk-kpi-value">—</div><div class="td-risk-kpi-sub">รายการตามขอบเขต</div></div>
 
 
-      <!-- นักเรียนกลุ่มเสี่ยง -->
+      <!-- นักเรียนที่มี 0 ร มส มผ -->
 
-      <div class="td-risk-kpi blue wide">
+      <div class="td-risk-kpi blue">
 
         <div class="td-risk-kpi-icon">👥</div>
 
         <div class="td-risk-kpi-label">
-          นักเรียนกลุ่มเสี่ยง
+          นักเรียนที่มี 0 ร มส มผ
         </div>
 
         <div id="tdRiskKpiStudents"
@@ -18201,14 +18206,14 @@ style="
       </div>
 
 
-      <!-- จำนวนรายการกลุ่มเสี่ยง -->
+      <!-- จำนวนรายการ 0 ร มส มผ -->
 
-      <div class="td-risk-kpi blue wide">
+      <div class="td-risk-kpi red">
 
         <div class="td-risk-kpi-icon">📋</div>
 
         <div class="td-risk-kpi-label">
-          จำนวนรายการกลุ่มเสี่ยง
+          จำนวนรายการ 0 ร มส มผ
         </div>
 
         <div id="tdRiskKpiRecords"
@@ -18221,12 +18226,14 @@ style="
       </div>
 
 
-      <!-- เกรด 0 -->
+      </div>
+<div class="td-risk-kpi-grid td-risk-kpi-five">
+<!-- เกรด 0 -->
 
-      <div class="td-risk-kpi red">
+      <div class="td-risk-kpi amber">
 
         <div class="td-risk-kpi-label">
-          เกรด 0
+          รายการติด 0
         </div>
 
         <div id="tdRiskKpiGrade0"
@@ -18241,10 +18248,10 @@ style="
 
       <!-- เกรด ร -->
 
-      <div class="td-risk-kpi amber">
+      <div class="td-risk-kpi purple">
 
         <div class="td-risk-kpi-label">
-          เกรด ร
+          รายการติด ร
         </div>
 
         <div id="tdRiskKpiGradeR"
@@ -18259,10 +18266,10 @@ style="
 
       <!-- เกรด มส -->
 
-      <div class="td-risk-kpi purple">
+      <div class="td-risk-kpi slate">
 
         <div class="td-risk-kpi-label">
-          เกรด มส
+          รายการติด มส
         </div>
 
         <div id="tdRiskKpiGradeMs"
@@ -18277,10 +18284,10 @@ style="
 
       <!-- เกรด มผ -->
 
-      <div class="td-risk-kpi slate">
+      <div class="td-risk-kpi orange">
 
         <div class="td-risk-kpi-label">
-          เกรด มผ
+          รายการติด มผ
         </div>
 
         <div id="tdRiskKpiGradeMp"
@@ -18295,12 +18302,12 @@ style="
 
       <!-- นักเรียนที่ต้องติดตามเร่งด่วน -->
 
-      <div class="td-risk-kpi orange wide">
+      <div class="td-risk-kpi blue">
 
         <div class="td-risk-kpi-icon">⚠️</div>
 
         <div class="td-risk-kpi-label">
-          นักเรียนที่ยังค้าง ≥ 3 วิชา
+          มีปัญหา ≥ 3 วิชา
         </div>
 
         <div id="tdRiskKpi3Plus"
@@ -18313,9 +18320,11 @@ style="
       </div>
 
 
-      <!-- อัตราการแก้สำเร็จ -->
+      </div>
+<div class="td-risk-kpi-grid td-risk-kpi-resolution">
+<!-- อัตราการแก้สำเร็จ -->
 
-      <div class="td-risk-kpi green wide">
+      <div class="td-risk-kpi green">
 
         <div class="td-risk-kpi-icon">✓</div>
 
@@ -26047,11 +26056,12 @@ function tdStatsCloseFilterOverlay(){
    ===================================================== */
 
 const tdRiskState = {
-
   options: null,
-
-  confirmedFilters: null
-
+  confirmedFilters: null,
+  generation: 0,
+  loading: false,
+  token: null,
+  loadedAt: 0
 };
 
 
@@ -26195,422 +26205,87 @@ function tdRiskRenderRooms(){
 // 3. สร้างตัวกรองจากข้อมูลที่โหลดไว้
 // =====================================================
 
-function tdRiskRenderOptions(options){
-
-  tdRiskState.options = options;
-
-  const years = options.years
-
-    .map(String)
-
-    .filter(value =>
-      Number.isInteger(Number(value)) &&
-      Number(value) > 0
-    )
-
-    .sort((a,b) => Number(b) - Number(a));
-
-  const terms = options.terms
-
-    .map(String)
-
-    .filter(value =>
-      ['1','2'].includes(value)
-    );
-
-
-  tdRiskSetSelect(
-
-    'tdRiskYear',
-
-    years,
-
-    null,
-
-    years[0] ?? null
-
-  );
-
-
-  tdRiskSetSelect(
-
-    'tdRiskTerm',
-
-    terms,
-
-    'ทุกภาคเรียน',
-
-    terms[0] ?? ''
-
-  );
-
-
-  tdRiskSetSelect(
-
-    'tdRiskClass',
-
-    options.class_levels,
-
-    'ทุกระดับชั้น',
-
-    ''
-
-  );
-
-
-  tdRiskSetSelect(
-
-    'tdRiskArea',
-
-    tdStatsSortAreas(options.learning_areas),
-
-    'ทุกกลุ่มสาระ',
-
-    ''
-
-  );
-
-
-  tdRiskSetSelect(
-
-    'tdRiskType',
-
-    options.subject_types,
-
-    'ทุกประเภทวิชา',
-
-    ''
-
-  );
-
-
-  tdRiskRenderRooms();
-
+const tdRiskModeLabels={cumulative:'สะสมตามช่วงชั้น',year:'เฉพาะปีอ้างอิง',history:'ประวัติการสอนย้อนหลัง 3 ปี'};
+function tdRiskToken(){return String(state.teacherSessionToken||'').trim();}
+function tdRiskSameFilters(x,y){return x&&Object.keys(x).length===Object.keys(y).length&&Object.keys(y).every(k=>JSON.stringify(x[k])===JSON.stringify(y[k]));}
+function tdRiskReadScope(){
+ const v=id=>el(id).value;
+ return {p_year:Number(v('tdRiskYear'))||null,p_term:Number(v('tdRiskTerm'))||null,p_count_mode:v('tdRiskMode')||'cumulative',p_filters:{},p_teaching_year:null,p_teaching_term:null};
 }
-
-
-// =====================================================
-// 4. สร้าง Risk Filter Payload
-// =====================================================
-
+function tdRiskFillRefTerms(d,selected=''){
+ const y=Number(el('tdRiskYear').value),terms=d.reference_periods.filter(p=>p.academic_year===y).map(p=>p.term).sort((a,b)=>b-a);
+ tdRiskSetSelect('tdRiskTerm',terms,`ถึงภาคล่าสุด (${terms[0]||'—'})`,selected??'');
+}
+function tdRiskFillTeachingTerms(d,selected=''){
+ const y=Number(el('tdRiskTeachingYear').value)||null;
+ tdRiskSetSelect('tdRiskTeachingTerm',[...new Set(d.periods.filter(p=>!y||p.academic_year===y).map(p=>p.term))].sort((a,b)=>a-b),'ทุกภาคที่สอน',selected??'');
+}
+function tdRiskRenderOptions(d,f=null){
+ tdRiskState.options=d;
+ el('tdRiskMode').value=f?.p_count_mode||d.count_mode;
+ tdRiskSetSelect('tdRiskYear',d.reference_years,null,f?.p_year||d.reference_year);
+ tdRiskFillRefTerms(d,f?f.p_term:d.selected_term);
+ tdRiskSetSelect('tdRiskTeachingYear',[...new Set(d.periods.map(p=>p.academic_year))],'ทุกปีที่สอนในขอบเขต',f?.p_teaching_year??'');
+ tdRiskFillTeachingTerms(d,f?.p_teaching_term);
+ tdRiskSetSelect('tdRiskClass',d.class_levels,'ทุกระดับชั้น',f?.p_filters.class_levels?.[0]||'');
+ tdRiskRenderRooms();
+ if(f?.p_filters.rooms?.[0]&&Array.from(el('tdRiskRoom').options).some(o=>o.value===f.p_filters.rooms[0]))el('tdRiskRoom').value=f.p_filters.rooms[0];
+ tdRiskSetSelect('tdRiskArea',d.learning_areas,'ทุกกลุ่มสาระ',f?.p_filters.learning_areas?.[0]||'');
+ tdRiskSetSelect('tdRiskType',d.subject_types,'ทุกประเภทวิชา',f?.p_filters.subject_types?.[0]||'');
+}
 function tdRiskBuildPayload(){
-
-  if(!tdStatsHasValidSession()){
-
-    throw new Error(
-      'Session ไม่ถูกต้องหรือหมดอายุ'
-    );
-
-  }
-
-  if(
-
-    !tdRiskState.options ||
-
-    tdRiskState.options !== tdStatsState.options ||
-
-    tdStatsState.loading
-
-  ){
-
-    throw new Error(
-      'กรุณารอให้โหลดตัวเลือกเรียบร้อย'
-    );
-
-  }
-
-
-  const read = id => {
-
-    const select = el(id);
-
-    if(!select || select.selectedIndex < 0){
-
-      throw new Error(
-        'ข้อมูลตัวเลือกไม่สมบูรณ์'
-      );
-
-    }
-
-    return select.value;
-
-  };
-
-
-  const year = Number(read('tdRiskYear'));
-
-  const term = read('tdRiskTerm');
-
-  const classLevel = read('tdRiskClass');
-
-  const room = read('tdRiskRoom');
-
-  const area = read('tdRiskArea');
-
-  const type = read('tdRiskType');
-
-
-  if(!Number.isInteger(year) || year <= 0){
-
-    throw new Error(
-      'กรุณาเลือกปีการศึกษา'
-    );
-
-  }
-
-  if(term && !['1','2'].includes(term)){
-
-    throw new Error(
-      'ภาคเรียนไม่ถูกต้อง'
-    );
-
-  }
-
-  if(
-
-    classLevel &&
-
-    room &&
-
-    !room.startsWith(`${classLevel}/`)
-
-  ){
-
-    throw new Error(
-      'ห้องเรียนไม่ตรงกับระดับชั้น'
-    );
-
-  }
-
-
-  return {
-
-    academic_years: [year],
-
-    terms:
-      term ? [Number(term)] : [],
-
-    class_levels:
-      classLevel ? [classLevel] : [],
-
-    rooms:
-      room ? [room] : [],
-
-    learning_areas:
-      area ? [area] : [],
-
-    subject_types:
-      type ? [type] : [],
-
-    subject_ids: []
-
-  };
-
+ if(!tdStatsHasValidSession()||tdRiskState.token!==tdRiskToken())throw Error('Session ไม่ถูกต้องหรือหมดอายุ');
+ const d=tdRiskState.options;if(!d||tdRiskState.loading)throw Error('กรุณารอให้โหลดตัวเลือกเรียบร้อย');
+ const f=tdRiskReadScope();
+ if(!f.p_year||!d.reference_periods.some(p=>p.academic_year===f.p_year&&(!f.p_term||p.term===f.p_term))||d.reference_year!==f.p_year||d.selected_term!==f.p_term||d.count_mode!==f.p_count_mode)throw Error('ขอบเขตอ้างอิงไม่ตรงกับตัวเลือก');
+ for(const [id,key] of [['tdRiskClass','class_levels'],['tdRiskRoom','rooms'],['tdRiskArea','learning_areas'],['tdRiskType','subject_types']]){const v=el(id).value;if(v)f.p_filters[key]=[v];}
+ if(f.p_filters.rooms&&!f.p_filters.rooms[0].startsWith((f.p_filters.class_levels?.[0]||'')+'/')&&f.p_filters.class_levels)throw Error('ห้องเรียนไม่ตรงระดับชั้น');
+ f.p_teaching_year=Number(el('tdRiskTeachingYear').value)||null;f.p_teaching_term=Number(el('tdRiskTeachingTerm').value)||null;
+ if((f.p_teaching_year||f.p_teaching_term)&&!d.periods.some(p=>(!f.p_teaching_year||p.academic_year===f.p_teaching_year)&&(!f.p_teaching_term||p.term===f.p_teaching_term)))throw Error('ปีหรือภาคที่สอนจริงไม่ถูกต้อง');
+ return f;
 }
-
-
-// =====================================================
-// 5. สรุปเงื่อนไขที่เลือก
-// =====================================================
-
-function tdRiskDescribeFilters(payload){
-
-  return [
-
-    `ปีการศึกษา ${payload.academic_years[0]}`,
-
-    payload.terms.length
-      ? `ภาคเรียน ${payload.terms[0]}`
-      : 'ทุกภาคเรียน',
-
-    payload.class_levels[0]
-      || 'ทุกระดับชั้น',
-
-    payload.rooms[0]
-      || 'ทุกห้อง',
-
-    payload.learning_areas[0]
-      || 'ทุกกลุ่มสาระ',
-
-    payload.subject_types[0]
-      || 'ทุกประเภทวิชา'
-
-  ].join(' · ');
-
+function tdRiskDescribeFilters(f){
+ if(!f)return 'ยังไม่ได้ประมวลผล';const a=f.p_filters;
+ return [tdRiskModeLabels[f.p_count_mode],`อ้างอิง ${f.p_year}/${f.p_term||'ล่าสุด'}`,`ปีที่สอน ${f.p_teaching_year||'ทั้งหมด'}`,`ภาคที่สอน ${f.p_teaching_term||'ทั้งหมด'}`,a.class_levels?.[0]||'ทุกระดับชั้น',a.rooms?.[0]||'ทุกห้อง',a.learning_areas?.[0]||'ทุกกลุ่มสาระ',a.subject_types?.[0]||'ทุกประเภทวิชา'].join(' · ');
 }
-
-
 function tdRiskUpdateFilterSummary(){
-
-  const confirm = el('tdRiskConfirmFilterBtn');
-
-  try{
-
-    const payload = tdRiskBuildPayload();
-
-    el('tdRiskFilterSummary').textContent =
-
-      tdRiskDescribeFilters(payload);
-
-    confirm.disabled = false;
-
-  }catch(error){
-
-    el('tdRiskFilterSummary').textContent =
-
-      error.message;
-
-    confirm.disabled = true;
-
-  }
-
+ try{el('tdRiskFilterSummary').textContent=tdRiskDescribeFilters(tdRiskBuildPayload());el('tdRiskConfirmFilterBtn').disabled=false;}
+ catch(e){el('tdRiskFilterSummary').textContent=e.message;el('tdRiskConfirmFilterBtn').disabled=true;}
 }
-
-
-// =====================================================
-// 6. ใช้ตัวเลือกชุดเดียวกับ Stats Dashboard
-// =====================================================
-
 function tdRiskSyncOptions(){
-
-  if(!el('tdRiskFilterOverlay')?.open) return;
-
-  const fields = el('tdRiskFilterFields');
-
-  const retry = el('tdRiskReloadOptionsBtn');
-
-  const confirm = el('tdRiskConfirmFilterBtn');
-
-  fields.disabled = true;
-
-  confirm.disabled = true;
-
-  retry.classList.add('hidden');
-
-
-  if(!tdStatsHasValidSession()){
-
-    setStatus(
-
-      'tdRiskFilterStatus',
-
-      'Session หมดอายุ กรุณาเข้าสู่ระบบใหม่',
-
-      'error'
-
-    );
-
-    return;
-
-  }
-
-
-  if(tdStatsState.loading){
-
-    setStatus(
-
-      'tdRiskFilterStatus',
-
-      'กำลังโหลดตัวเลือกจากฐานข้อมูล...',
-
-      'info'
-
-    );
-
-    return;
-
-  }
-
-
-  if(!tdStatsState.options){
-
-    tdRiskState.options = null;
-
-    retry.classList.remove('hidden');
-
-    setStatus(
-
-      'tdRiskFilterStatus',
-
-      'ยังไม่มีตัวเลือก กรุณาลองโหลดอีกครั้ง',
-
-      'warn'
-
-    );
-
-    return;
-
-  }
-
-
-  // สร้าง Dropdown เฉพาะเมื่อเป็นข้อมูลชุดใหม่
-
-  if(tdRiskState.options !== tdStatsState.options){
-
-    tdRiskRenderOptions(
-      tdStatsState.options
-    );
-
-  }
-
-
-  fields.disabled = false;
-
-  setStatus(
-
-    'tdRiskFilterStatus',
-
-    'โหลดตัวเลือกเรียบร้อยแล้ว',
-
-    'success'
-
-  );
-
-  tdRiskUpdateFilterSummary();
-
+ if(!el('tdRiskFilterOverlay')?.open)return;
+ const ready=!!tdRiskState.options&&!tdRiskState.loading&&tdRiskState.token===tdRiskToken()&&tdStatsHasValidSession();
+ el('tdRiskFilterFields').disabled=!ready;el('tdRiskConfirmFilterBtn').disabled=!ready;
+ if(ready)tdRiskUpdateFilterSummary();
 }
-
-
-// =====================================================
-// 7. โหลดตัวเลือกเมื่อจำเป็นเท่านั้น
-// =====================================================
-
+function tdRiskCheckOptions(d,f){
+ if(!d||!['ok','no_data'].includes(d.status)||!tdRiskSameFilters(d.filters,f.p_filters)||d.count_mode!==f.p_count_mode||d.selected_term!==f.p_term||d.teaching_year!==null||d.teaching_term!==null||!Number.isSafeInteger(d.reference_year)||![1,2].includes(d.reference_term)||(f.p_year!==null&&d.reference_year!==f.p_year)||(f.p_term!==null&&d.reference_term!==f.p_term)||d.minimum_year!==d.reference_year-(f.p_count_mode==='year'?0:2)||!(f.p_count_mode==='history'?d.scope_mode==='teaching_history':['current','historical'].includes(d.scope_mode)))throw Error('INVALID_OPTIONS_SCOPE');
+ if(!['reference_years','reference_periods','periods','class_levels','rooms','rooms_by_class','learning_areas','subject_types','subjects','teachers'].every(k=>Array.isArray(d[k])))throw Error('INVALID_OPTIONS');
+ if(!d.reference_years.includes(d.reference_year)||!d.reference_periods.some(p=>p.academic_year===d.reference_year&&p.term===d.reference_term)||d.periods.some(p=>!Number.isSafeInteger(p.academic_year)||p.academic_year<d.minimum_year||p.academic_year>d.reference_year||![1,2].includes(p.term)||(p.academic_year===d.reference_year&&p.term>d.reference_term))||d.rooms_by_class.some(r=>!Array.isArray(r.rooms)))throw Error('INVALID_OPTIONS_PERIODS');
+}
+async function tdRiskFetchOptions(f,previous=null){
+ if(tdRiskState.loading||!tdStatsHasValidSession())return;
+ const token=tdRiskToken(),g=++tdRiskState.generation,old=tdRiskState.options;
+ tdRiskState.loading=true;tdRiskState.token=token;tdRiskSyncOptions();el('tdRiskReloadOptionsBtn').classList.add('hidden');
+ setStatus('tdRiskFilterStatus','กำลังโหลดตัวเลือกจากฐานข้อมูล...','info');
+ const current=()=>g===tdRiskState.generation&&token===tdRiskToken()&&tdStatsHasValidSession();
+ try{const {data,error}=await supabaseClient.rpc('teacher_get_teaching_risk_options_v1_session',{p_token:token,...f});if(!current())return;if(error)throw error;tdRiskCheckOptions(data,f);tdRiskRenderOptions(data);tdRiskState.loadedAt=Date.now();setStatus('tdRiskFilterStatus','โหลดตัวเลือกเรียบร้อยแล้ว','success');}
+ catch(e){if(!current())return;if(old&&previous)tdRiskRenderOptions(old,previous);else tdRiskState.options=null;setStatus('tdRiskFilterStatus','โหลดตัวเลือกไม่สำเร็จ กรุณาลองใหม่','error');el('tdRiskReloadOptionsBtn').classList.remove('hidden');console.warn('Teacher Dashboard V1 options:',e?.code||'OPTIONS_ERROR');}
+ finally{if(g===tdRiskState.generation&&token===tdRiskToken()){tdRiskState.loading=false;tdRiskSyncOptions();}}
+}
 function tdRiskEnsureOptions(){
-
-  if(!el('tdRiskFilterOverlay')?.open) return;
-
-  if(!tdStatsHasValidSession()){
-
-    tdRiskSyncOptions();
-
-    return;
-
-  }
-
-
-  // มีข้อมูลแล้ว หรือ Stats กำลังโหลดอยู่
-
-  if(tdStatsState.options || tdStatsState.loading){
-
-    tdRiskSyncOptions();
-
-    return;
-
-  }
-
-
-  // เรียก Loader เดิม ไม่สร้าง RPC ซ้ำอีกชุด
-
-  tdStatsLoadOptions();
-
-  tdRiskSyncOptions();
-
+ if(!el('tdRiskFilterOverlay')?.open||tdRiskState.loading)return;
+ if(tdRiskState.options&&tdRiskState.token===tdRiskToken()&&Date.now()-tdRiskState.loadedAt<300000){tdRiskSyncOptions();return;}
+ tdRiskState.options=null;
+ tdRiskFetchOptions({p_year:null,p_term:null,p_count_mode:'cumulative',p_filters:{},p_teaching_year:null,p_teaching_term:null});
+}
+function tdRiskChangeReference(id){
+ const old=tdRiskState.options;if(!old||tdRiskState.loading)return;
+ const previous={p_year:old.reference_year,p_term:old.selected_term,p_count_mode:old.count_mode,p_filters:{},p_teaching_year:null,p_teaching_term:null};
+ if(id==='tdRiskYear')tdRiskFillRefTerms(old);
+ tdRiskFetchOptions(tdRiskReadScope(),previous);
 }
 
-
-// =====================================================
-// 8. เปิดและปิด Overlay
-// =====================================================
 
 function tdRiskOpenFilterOverlay(){
 
@@ -26723,12 +26398,18 @@ function tdRiskReset(){
   tdRiskCloseFilterOverlay();
 
   tdRiskState.options = null;
-
+  tdRiskState.generation++;
+  tdRiskState.loading=false;
+  tdRiskState.token=null;
+  tdRiskState.loadedAt=0;
+  el('tdRiskMode').value='cumulative';
   tdRiskState.confirmedFilters = null;
 
 
   [
 
+    'tdRiskTeachingYear',
+    'tdRiskTeachingTerm',
     'tdRiskYear',
 
     'tdRiskTerm',
@@ -26964,7 +26645,7 @@ function tdRiskRenderKpis(){
 
 
   const items = {
-
+    tdRiskKpiReported: summary.reported_records,
     tdRiskKpiStudents:
       summary.total_risk_students,
 
@@ -27115,6 +26796,7 @@ function tdRiskResetResult(){
 
   [
 
+    'tdRiskKpiReported',
     'tdRiskKpiStudents',
 
     'tdRiskKpiRecords',
@@ -27247,506 +26929,57 @@ function tdRiskWatchResultExpiry(token){
 // 5. ประมวลผล Risk Dashboard
 // =====================================================
 
+function tdRiskOverviewCounts(r,totalKey){
+ const keys=[totalKey,'grade_0_records','grade_r_records','grade_ms_records','grade_mp_records','resolved_records','pending_records','unresolved_records','outstanding_records'];
+ if(!r||!keys.every(k=>Number.isSafeInteger(r[k])&&r[k]>=0)||r.grade_0_records+r.grade_r_records+r.grade_ms_records+r.grade_mp_records!==r[totalKey]||r.resolved_records+r.pending_records+r.unresolved_records!==r[totalKey]||r.pending_records+r.unresolved_records!==r.outstanding_records)throw Error('INVALID_OVERVIEW_COUNTS');
+}
+function tdRiskValidateOverview(d,f,cutoff){
+ const fail=()=>{throw Error('INVALID_OVERVIEW_RESPONSE');};
+ if(!d||!['ok','no_data'].includes(d.status)||d.reference_year!==f.p_year||d.selected_term!==f.p_term||d.reference_term!==cutoff||d.count_mode!==f.p_count_mode||d.teaching_year!==f.p_teaching_year||d.teaching_term!==f.p_teaching_term||!tdRiskSameFilters(d.filters,f.p_filters)||!['current','historical'].includes(d.cohort_mode)||d.scope_mode!==(f.p_count_mode==='history'?'teaching_history':d.cohort_mode))fail();
+ const s=d.summary,u=d.urgent_kpi,valid=n=>Number.isSafeInteger(n)&&n>=0;
+ tdRiskOverviewCounts(s,'total_risk_records');
+ if(!valid(s.reported_records)||!valid(s.total_risk_students)||s.total_risk_records>s.reported_records||s.total_risk_students>s.total_risk_records||(d.status==='no_data')!==(s.reported_records===0)||!valid(d.unidentified_risk_records))fail();
+ if(!u||!['students_1plus','students_2plus','students_3plus','students_5plus','max_subject_count'].every(k=>valid(u[k]))||u.students_1plus>s.total_risk_students||u.students_1plus<u.students_2plus||u.students_2plus<u.students_3plus||u.students_3plus<u.students_5plus)fail();
+ for(const k of ['by_class','by_room','by_learning_area','trend','room_structure','top_students','top_subjects'])if(!Array.isArray(d[k]))fail();
+ for(const k of ['by_class','by_room','by_learning_area','trend']){for(const r of d[k])tdRiskOverviewCounts(r,'total_records');for(const c of ['grade_0_records','grade_r_records','grade_ms_records','grade_mp_records','resolved_records','pending_records','unresolved_records','outstanding_records'])if(d[k].reduce((n,r)=>n+r[c],0)!==s[c])fail();if(d[k].reduce((n,r)=>n+r.total_records,0)!==s.total_risk_records)fail();}
+ if(d.top_subjects.length>10||d.top_students.length>20||d.room_structure.some(r=>!Array.isArray(r.rooms))||d.trend.some(r=>!Number.isSafeInteger(r.academic_year)||![1,2].includes(r.term)||r.academic_year>d.reference_year||(r.academic_year===d.reference_year&&r.term>d.reference_term)))fail();
+ for(const r of d.top_subjects)tdRiskOverviewCounts(r,'total_records');
+ for(const r of d.top_students)if(!valid(r.total_records)||!valid(r.subject_count)||!valid(r.pending_records)||!valid(r.unresolved_records)||r.pending_records+r.unresolved_records!==r.total_records)fail();
+}
+
+function tdRiskLegacyFilters(f,cutoff){return {...Object.fromEntries(['class_levels','rooms','learning_areas','subject_types','subject_ids'].map(k=>[k,f.p_filters[k]||[]])),academic_years:[f.p_year],terms:[cutoff]};}
 async function tdRiskProcessDashboard(payload){
-
-  // ป้องกันการประมวลผลซ้อน
-
-  if(tdRiskResultState.loading) return;
-
-
-  if(!tdStatsHasValidSession()){
-
-    tdRiskReset();
-
-    setStatus(
-
-      'tdRiskResultStatus',
-
-      'Session ไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่',
-
-      'error'
-
-    );
-
-    return;
-
-  }
-
-
-  const snapshot = JSON.parse(
-    JSON.stringify(payload)
-  );
-
-  const token = String(
-    state.teacherSessionToken || ''
-  ).trim();
-
-
-  tdRiskResetResult();
-
-
-  const generation =
-    ++tdRiskResultState.generation;
-
-
-  tdRiskResultState.loading = true;
-
-  tdRiskResultState.appliedFilters = snapshot;
-
-
-  const isCurrentRequest = () =>
-
-    generation === tdRiskResultState.generation &&
-
-    token === String(
-      state.teacherSessionToken || ''
-    ).trim();
-
-
-  el('tdRiskOpenFilterBtn').disabled = true;
-
-
-  tdStatsSetText(
-
-    'tdRiskResultTitle',
-
-    'กำลังประมวลผล...'
-
-  );
-
-
-  tdStatsSetText(
-
-    'tdRiskAppliedFilters',
-
-    tdRiskDescribeFilters(snapshot)
-
-  );
-
-
-  tdRiskWatchResultExpiry(token);
-
-
-  try{
-
-    // =============================================
-    // RPC 1 : Risk Summary
-    // =============================================
-
-    setStatus(
-
-      'tdRiskResultStatus',
-
-      'กำลังประมวลผลข้อมูลกลุ่มเสี่ยง (1/3)...',
-
-      'info'
-
-    );
-
-
-    const summaryRes = await supabaseClient.rpc(
-
-      'teacher_get_orms_summary_session',
-
-      {
-
-        p_token:token,
-
-        p_filters:snapshot
-
-      }
-
-    );
-
-
-    if(!isCurrentRequest()) return;
-
-    if(summaryRes.error) throw summaryRes.error;
-
-    if(!tdStatsHasValidSession()){
-
-      throw new Error('Session หมดอายุ');
-
-    }
-
-
-    // =============================================
-    // RPC 2 : Urgent KPI
-    // =============================================
-
-    setStatus(
-
-      'tdRiskResultStatus',
-
-      'กำลังวิเคราะห์นักเรียนที่ต้องติดตาม (2/3)...',
-
-      'info'
-
-    );
-
-
-    const urgentRes = await supabaseClient.rpc(
-
-      'teacher_get_orms_urgent_kpi_session',
-
-      {
-
-        p_token:token,
-
-        p_filters:snapshot
-
-      }
-
-    );
-
-
-    if(!isCurrentRequest()) return;
-
-    if(urgentRes.error) throw urgentRes.error;
-
-    if(!tdStatsHasValidSession()){
-
-      throw new Error('Session หมดอายุ');
-
-    }
-
-
-    const summary = summaryRes.data;
-
-    const urgent = urgentRes.data;
-
-
-    // ตรวจสอบก่อนนำไปแสดง
-
-tdRiskValidateKpis(summary,urgent);
-
-
-// =============================================
-// RPC 3 : Risk By Class / Room
-// =============================================
-
-setStatus(
-
-  'tdRiskResultStatus',
-
-  'กำลังวิเคราะห์ความเสี่ยงรายชั้นและรายห้อง (3/3)...',
-
-  'info'
-
-);
-
-
-const classRoomMode =
-
-  tdRiskGetClassRoomMode(snapshot);
-
-
-const classRoomRpc =
-
-  classRoomMode === 'room'
-
-    ? 'teacher_get_orms_by_room_session'
-
-    : 'teacher_get_orms_by_class_session';
-
-
-const classRoomRes = await supabaseClient.rpc(
-
-  classRoomRpc,
-
-  {
-
-    p_token:token,
-
-    p_filters:snapshot
-
-  }
-
-);
-
-
-if(!isCurrentRequest()) return;
-
-if(classRoomRes.error) throw classRoomRes.error;
-
-
-if(!tdStatsHasValidSession()){
-
-  throw new Error('Session หมดอายุ');
-
+ if(tdRiskResultState.loading)return;
+ if(!tdStatsHasValidSession()){tdRiskReset();setStatus('tdRiskResultStatus','Session ไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่','error');return;}
+ const snapshot=JSON.parse(JSON.stringify(payload)),token=tdRiskToken(),cutoff=tdRiskState.options?.reference_term;
+ tdRiskResetResult();const generation=++tdRiskResultState.generation;tdRiskResultState.loading=true;tdRiskResultState.appliedFilters=snapshot;
+ const current=()=>generation===tdRiskResultState.generation&&token===tdRiskToken();
+ const guard=()=>{if(!current())return false;if(!tdStatsHasValidSession())throw Error('SESSION_EXPIRED');return true;};
+ el('tdRiskOpenFilterBtn').disabled=true;tdStatsSetText('tdRiskResultTitle','กำลังประมวลผล...');tdStatsSetText('tdRiskAppliedFilters',tdRiskDescribeFilters(snapshot));tdRiskWatchResultExpiry(token);
+ try{
+  setStatus('tdRiskResultStatus','กำลังประมวลผล Overview V1...','info');
+  const {data:d,error}=await supabaseClient.rpc('teacher_get_risk_overview_v1_session',{p_token:token,...snapshot,p_subject_limit:10,p_student_limit:20});
+  if(!guard())return;if(error)throw error;tdRiskValidateOverview(d,snapshot,cutoff);
+  const summary=d.summary,urgent=d.urgent_kpi,legacy=tdRiskLegacyFilters(snapshot,cutoff);
+  tdRiskValidateKpis(summary,urgent);
+  const mode=tdRiskGetClassRoomMode(legacy),rows=mode==='room'?d.by_room:d.by_class;
+  tdRiskValidateClassRoomRows(rows,mode,summary);
+  tdRiskResultState.summary=summary;tdRiskResultState.urgent=urgent;
+  tdRiskClassRoomState.rows=rows;tdRiskClassRoomState.mode=mode;tdRiskRenderKpis();
+  const part=(fn,reset,status)=>{try{fn();}catch(e){reset();setStatus(status,'ไม่สามารถแสดงข้อมูลส่วนนี้ได้ กรุณาประมวลผลใหม่','error');console.warn('Teacher Dashboard V1 render:',status,e?.code||e?.message||'ERROR');}};
+  part(()=>tdRiskRenderResolution(),tdRiskResetResolution,'tdRiskResolutionStatus');
+  part(()=>tdRiskRenderClassRoomChart(),tdRiskResetClassRoom,'tdRiskClassRoomStatus');
+  part(()=>{tdRiskValidateClassRoomRows(d.by_room,'room',summary);tdRiskHeatmapState.rows=d.by_room;tdRiskHeatmapState.structure=d.room_structure;tdRiskHeatmapState.model=tdRiskBuildHeatmapModel(d.by_room,d.room_structure);tdRiskHeatmapState.source='overview-v1';tdRiskRenderHeatmap();},tdRiskResetHeatmap,'tdRiskHeatmapStatus');
+  for(const kind of ['subject','area']){const c=tdRiskSubjectAreaConfig[kind];part(()=>{const r=kind==='subject'?d.top_subjects:d.by_learning_area;tdRiskValidateSubjectAreaRows(r,kind,summary);tdRiskSubjectAreaState[c.rowsKey]=r;tdRiskRenderSubjectArea(kind);},()=>tdRiskResetSubjectAreaPart(kind),c.statusId);}
+  part(()=>{tdRiskValidateUrgentStudents(d.top_students);tdRiskUrgentStudentsState.rows=d.top_students;tdRiskRenderUrgentStudents();},tdRiskResetUrgentStudents,'tdRiskUrgentStudentsStatus');
+  part(()=>{tdRiskValidateTrendRows(d.trend);tdRiskValidateTrendAgainstSummary(d.trend,{...legacy,academic_years:[],terms:[]},summary);tdRiskTrendState.rows=d.trend;tdRiskTrendState.filters=legacy;tdRiskRenderTrend();tdStatsSetText('tdRiskTrendScope',tdRiskDescribeFilters(snapshot));},tdRiskResetTrend,'tdRiskTrendStatus');
+  await tdRiskLoadRepeated(legacy,token,current);
+  if(!guard())return;
+  const ref=el('tdRiskRepeatedReference');if(tdRiskRepeatedState.data?.status==='ok')ref.textContent+=' · วิเคราะห์ต่อเนื่องตามภาคอ้างอิง (ไม่จำกัดปี/ภาคที่สอนจริง)';
+ }catch(e){if(!current())return;tdRiskResetResult();setStatus('tdRiskResultStatus','ประมวลผลไม่สำเร็จ กรุณาตรวจสอบ Session แล้วลองอีกครั้ง','error');console.warn('Teacher Dashboard V1:',e?.code||e?.message||'ERROR');}
+ finally{if(current()){tdRiskResultState.loading=false;el('tdRiskOpenFilterBtn').disabled=false;}}
 }
 
-
-const classRoomRows = classRoomRes.data;
-
-
-// ตรวจสอบความสอดคล้องกับ Risk Summary
-
-tdRiskValidateClassRoomRows(
-
-  classRoomRows,
-
-  classRoomMode,
-
-  summary
-
-);
-
-
-// =============================================
-// เก็บข้อมูลทั้งหมดใน Memory
-// =============================================
-
-tdRiskResultState.summary = summary;
-
-tdRiskResultState.urgent = urgent;
-
-
-tdRiskClassRoomState.rows = classRoomRows;
-
-tdRiskClassRoomState.mode = classRoomMode;
-
-
-// แสดง KPI
-
-tdRiskRenderKpis();
-
-// แสดงสถานะการแก้ผลการเรียน
-// ใช้ Summary เดิม ไม่เรียก RPC เพิ่ม
-
-try{
-
-  tdRiskRenderResolution();
-
-}catch(error){
-
-  tdRiskResetResolution();
-
-  setStatus(
-
-    'tdRiskResolutionStatus',
-
-    'ไม่สามารถแสดงสถานะการแก้ผลการเรียนได้',
-
-    'error'
-
-  );
-
-  console.warn(
-
-    'Teacher Dashboard resolution:',
-
-    error?.message || 'Unknown error'
-
-  );
-
-}
-
-
-// แสดงกราฟ
-// หาก Chart.js ผิดพลาด KPI ยังแสดงได้
-
-try{
-
-  tdRiskRenderClassRoomChart();
-
-}catch(chartError){
-
-  tdRiskDestroyClassRoomChart();
-
-
-  el('tdRiskClassRoomContent')
-    .classList.add('hidden');
-
-
-  setStatus(
-
-    'tdRiskClassRoomStatus',
-
-    'ไม่สามารถสร้างกราฟได้',
-
-    'error'
-
-  );
-
-
-  console.warn(
-
-    'Teacher Dashboard class room chart:',
-
-    chartError?.message || 'Unknown error'
-
-  );
-
-}
-
-// =============================================
-// โหลดและแสดง Heatmap
-// =============================================
-
-await tdRiskLoadHeatmap(
-
-  snapshot,
-
-  token,
-
-  isCurrentRequest
-
-);
-
-
-if(!isCurrentRequest()) return;
-
-
-if(!tdStatsHasValidSession()){
-
-  throw new Error('Session หมดอายุ');
-
-}
-
-
-// =============================================
-// วิเคราะห์รายวิชาและกลุ่มสาระการเรียนรู้
-// =============================================
-
-await tdRiskLoadSubjectArea(
-
-  snapshot,
-
-  token,
-
-  isCurrentRequest
-
-);
-
-
-if(!isCurrentRequest()) return;
-
-
-if(!tdStatsHasValidSession()){
-
-  throw new Error('Session หมดอายุ');
-
-}
-
-
-// =============================================
-// รายชื่อนักเรียนที่ต้องติดตามเร่งด่วน
-// =============================================
-
-await tdRiskLoadUrgentStudents(
-
-  snapshot,
-
-  token,
-
-  isCurrentRequest
-
-);
-
-
-if(!isCurrentRequest()) return;
-
-
-if(!tdStatsHasValidSession()){
-
-  throw new Error('Session หมดอายุ');
-
-}
-
-
-// =============================================
-// กราฟแนวโน้มความเสี่ยงย้อนหลัง
-// =============================================
-
-await tdRiskLoadTrend(
-
-  snapshot,
-
-  token,
-
-  isCurrentRequest
-
-);
-
-
-if(!isCurrentRequest()) return;
-
-
-if(!tdStatsHasValidSession()){
-
-  throw new Error('Session หมดอายุ');
-
-}
-
-
-// =============================================
-// นักเรียนที่มีความเสี่ยงต่อเนื่อง
-// =============================================
-
-await tdRiskLoadRepeated(
-
-  snapshot,
-
-  token,
-
-  isCurrentRequest
-
-);
-
-
-if(!isCurrentRequest()) return;
-
-
-if(!tdStatsHasValidSession()){
-
-  throw new Error('Session หมดอายุ');
-
-}
-
-  }catch(error){
-
-
-    if(!isCurrentRequest()) return;
-
-
-    tdRiskResetResult();
-
-
-    setStatus(
-
-      'tdRiskResultStatus',
-
-      'ประมวลผลไม่สำเร็จ กรุณาตรวจสอบ Session แล้วลองอีกครั้ง',
-
-      'error'
-
-    );
-
-
-    console.warn(
-
-      'Teacher Dashboard risk KPI:',
-
-      error?.code || error?.message ||
-      'Unknown error'
-
-    );
-
-
-  }finally{
-
-    if(isCurrentRequest()){
-
-      tdRiskResultState.loading = false;
-
-      el('tdRiskOpenFilterBtn').disabled = false;
-
-    }
-
-  }
-
-}
 
 /* ===== END TEACHER DASHBOARD RISK RESULT CONTROLLER ===== */
 
@@ -29635,226 +28868,8 @@ function tdRiskRenderHeatmap(){
 // 4. โหลดข้อมูล Heatmap
 // =====================================================
 
-async function tdRiskLoadHeatmap(
-  snapshot,
-  token,
-  isCurrentRequest
-){
+// Overview V1 supplies this section from the combined response.
 
-  tdRiskResetHeatmap();
-
-
-  const ensureCurrent = () => {
-
-    if(!isCurrentRequest()) return false;
-
-    if(!tdStatsHasValidSession()){
-
-      throw new Error(
-        'Session หมดอายุ'
-      );
-
-    }
-
-    return true;
-
-  };
-
-
-  try{
-
-    if(!ensureCurrent()) return;
-
-
-    setStatus(
-
-      'tdRiskHeatmapStatus',
-
-      'กำลังโหลดข้อมูล Heatmap...',
-
-      'info'
-
-    );
-
-
-    let rows;
-
-    let source;
-
-
-    // =============================================
-    // ใช้ข้อมูลรายห้องที่มีอยู่แล้ว
-    // =============================================
-
-    if(
-
-      tdRiskClassRoomState.mode === 'room' &&
-
-      Array.isArray(tdRiskClassRoomState.rows)
-
-    ){
-
-      rows = tdRiskClassRoomState.rows;
-
-      source = 'reused-room-data';
-
-    }else{
-
-
-      // กรณีกราฟหลักแสดงรายระดับชั้น
-      // ต้องโหลดข้อมูลรายห้องเพิ่มเติม
-
-      const riskRes =
-
-        await supabaseClient.rpc(
-
-          'teacher_get_orms_by_room_session',
-
-          {
-
-            p_token:token,
-
-            p_filters:snapshot
-
-          }
-
-        );
-
-
-      if(!ensureCurrent()) return;
-
-      if(riskRes.error) throw riskRes.error;
-
-
-      rows = riskRes.data;
-
-      source = 'room-rpc';
-
-    }
-
-
-    // ตรวจสอบยอดรวมก่อนนำไปใช้
-
-    tdRiskValidateClassRoomRows(
-
-      rows,
-
-      'room',
-
-      tdRiskResultState.summary
-
-    );
-
-
-    // =============================================
-    // โหลดโครงสร้างห้องตามปีและภาคเรียน
-    // =============================================
-
-    const structureRes =
-
-      await supabaseClient.rpc(
-
-        'teacher_get_risk_room_structure_session',
-
-        {
-
-          p_token:token,
-
-          p_filters:snapshot
-
-        }
-
-      );
-
-
-    if(!ensureCurrent()) return;
-
-    if(structureRes.error){
-
-      throw structureRes.error;
-
-    }
-
-
-    const structure = structureRes.data;
-
-
-    // =============================================
-    // สร้าง Model และเก็บข้อมูลใน Memory
-    // =============================================
-
-    const model =
-
-      tdRiskBuildHeatmapModel(
-
-        rows,
-
-        structure
-
-      );
-
-
-    tdRiskHeatmapState.rows = rows;
-
-    tdRiskHeatmapState.structure = structure;
-
-    tdRiskHeatmapState.model = model;
-
-    tdRiskHeatmapState.source = source;
-
-
-    tdRiskRenderHeatmap();
-
-
-  }catch(error){
-
-    if(!isCurrentRequest()) return;
-
-
-    // Session หมดอายุ ให้ Controller หลักจัดการ
-
-    if(!tdStatsHasValidSession()){
-
-      throw error;
-
-    }
-
-
-    // หาก Heatmap ผิดพลาด
-    // ไม่ล้าง KPI และกราฟส่วนอื่น
-
-    tdRiskResetHeatmap();
-
-
-    setStatus(
-
-      'tdRiskHeatmapStatus',
-
-      'ไม่สามารถแสดง Heatmap ได้ กรุณาประมวลผลใหม่',
-
-      'error'
-
-    );
-
-
-    console.warn(
-
-      'Teacher Dashboard heatmap:',
-
-      error?.code ||
-
-      error?.message ||
-
-      'Unknown error'
-
-    );
-
-  }
-
-}
-
-
-// =====================================================
 // 5. ล้างข้อมูล Heatmap
 // =====================================================
 
@@ -29939,7 +28954,7 @@ const tdRiskSubjectAreaConfig = {
 
     summaryId:'tdRiskSubjectSummary',
 
-    rpc:'teacher_get_orms_top_subjects_session'
+    source:'top_subjects'
 
   },
 
@@ -29959,7 +28974,7 @@ const tdRiskSubjectAreaConfig = {
 
     summaryId:'tdRiskAreaSummary',
 
-    rpc:'teacher_get_orms_by_learning_area_session'
+    source:'by_learning_area'
 
   }
 
@@ -30716,192 +29731,7 @@ function tdRiskResetSubjectArea(){
 // 6. โหลดข้อมูลทีละ RPC
 // =====================================================
 
-async function tdRiskLoadSubjectArea(
-
-  snapshot,
-
-  token,
-
-  isCurrentRequest
-
-){
-
-  tdRiskResetSubjectArea();
-
-
-  const ensureCurrent = () => {
-
-    if(!isCurrentRequest()) return false;
-
-    if(!tdStatsHasValidSession()){
-
-      throw new Error('Session หมดอายุ');
-
-    }
-
-    return true;
-
-  };
-
-
-  for(const kind of ['subject','area']){
-
-    if(!ensureCurrent()) return;
-
-
-    const config =
-
-      tdRiskSubjectAreaConfig[kind];
-
-
-    setStatus(
-
-      config.statusId,
-
-      'กำลังโหลดข้อมูล...',
-
-      'info'
-
-    );
-
-
-    try{
-
-      const args = {
-
-        p_token:token,
-
-        p_filters:snapshot
-
-      };
-
-
-      if(kind === 'subject'){
-
-        args.p_limit = 10;
-
-      }
-
-
-      const result =
-
-        await supabaseClient.rpc(
-
-          config.rpc,
-
-          args
-
-        );
-
-
-      if(!ensureCurrent()) return;
-
-      if(result.error) throw result.error;
-
-
-      const rows = result.data;
-  
-
-
-      tdRiskValidateSubjectAreaRows(
-
-        rows,
-
-        kind,
-
-        tdRiskResultState.summary
-
-      );
-
-
-      // รักษาลำดับที่ SQL ส่งกลับมา
-      // ไม่จัดอันดับ Top 10 ใหม่ใน JavaScript
-
-      tdRiskSubjectAreaState[config.rowsKey] =
-        rows;
-
-
-      try{
-
-        tdRiskRenderSubjectArea(kind);
-
-      }catch(chartError){
-
-        tdRiskDestroySubjectAreaChart(kind);
-
-        el(config.contentId)
-          .classList.add('hidden');
-
-
-        setStatus(
-
-          config.statusId,
-
-          'โหลดข้อมูลสำเร็จ แต่สร้างกราฟไม่ได้',
-
-          'warn'
-
-        );
-
-
-        console.warn(
-
-          'Teacher Dashboard risk chart:',
-
-          kind,
-
-          chartError?.message ||
-            'Unknown error'
-
-        );
-
-      }
-
-
-    }catch(error){
-
-      if(!isCurrentRequest()) return;
-
-      if(!tdStatsHasValidSession()){
-
-        throw error;
-
-      }
-
-
-      tdRiskResetSubjectAreaPart(kind);
-
-
-      setStatus(
-
-        config.statusId,
-
-        'ไม่สามารถแสดงข้อมูลได้ กรุณาประมวลผลใหม่',
-
-        'error'
-
-      );
-
-
-      console.warn(
-
-        'Teacher Dashboard subject area:',
-
-        kind,
-
-        error?.code ||
-
-        error?.message ||
-
-        'Unknown error'
-
-      );
-
-    }
-
-  }
-
-}
+// Overview V1 supplies this section from the combined response.
 
 /* ===== END TEACHER DASHBOARD RISK SUBJECT AREA CONTROLLER ===== */
 
@@ -31472,148 +30302,8 @@ function tdRiskRenderUrgentStudents(){
 // 4. โหลดรายชื่อนักเรียนจาก RPC
 // =====================================================
 
-async function tdRiskLoadUrgentStudents(
+// Overview V1 supplies this section from the combined response.
 
-  snapshot,
-
-  token,
-
-  isCurrentRequest
-
-){
-
-  if(!isCurrentRequest()) return;
-
-
-  tdRiskResetUrgentStudents();
-
-
-  try{
-
-    if(!tdStatsHasValidSession()){
-
-      throw new Error('Session หมดอายุ');
-
-    }
-
-
-    if(
-
-      !tdRiskResultState.summary ||
-
-      !tdRiskResultState.urgent
-
-    ){
-
-      throw new Error(
-        'Summary หรือ Urgent KPI ยังไม่พร้อม'
-      );
-
-    }
-
-
-    setStatus(
-
-      'tdRiskUrgentStudentsStatus',
-
-      'กำลังโหลดรายชื่อนักเรียน...',
-
-      'info'
-
-    );
-
-
-    const result =
-
-      await supabaseClient.rpc(
-
-        'teacher_get_orms_top_students_session',
-
-        {
-
-          p_token:token,
-
-          p_filters:snapshot,
-
-          p_limit:
-            tdRiskUrgentStudentsState.limit
-
-        }
-
-      );
-
-
-    if(!isCurrentRequest()) return;
-
-
-    if(!tdStatsHasValidSession()){
-
-      throw new Error('Session หมดอายุ');
-
-    }
-
-
-    if(result.error) throw result.error;
-
-
-    const rows = result.data;
-
-
-    tdRiskValidateUrgentStudents(rows);
-
-
-    tdRiskUrgentStudentsState.rows = rows;
-
-
-    tdRiskRenderUrgentStudents();
-
-
-  }catch(error){
-
-    if(!isCurrentRequest()) return;
-
-
-    if(!tdStatsHasValidSession()){
-
-      throw error;
-
-    }
-
-
-    tdRiskResetUrgentStudents();
-
-
-    setStatus(
-
-      'tdRiskUrgentStudentsStatus',
-
-      'ไม่สามารถแสดงรายชื่อนักเรียนได้ กรุณาประมวลผลใหม่',
-
-      'error'
-
-    );
-
-
-    // ไม่แสดงรายชื่อนักเรียนหรือ Token ใน Console
-
-    console.warn(
-
-      'Teacher Dashboard urgent students:',
-
-      error?.code ||
-
-      error?.message ||
-
-      'Unknown error'
-
-    );
-
-  }
-
-}
-
-
-// =====================================================
 // 5. ล้างข้อมูล
 // =====================================================
 
@@ -32276,162 +30966,8 @@ function tdRiskRenderTrend(){
 // 6. โหลดข้อมูล Trend จาก RPC
 // =====================================================
 
-async function tdRiskLoadTrend(
+// Overview V1 supplies this section from the combined response.
 
-  snapshot,
-
-  token,
-
-  isCurrentRequest
-
-){
-
-  if(!isCurrentRequest()) return;
-
-  tdRiskResetTrend();
-
-  try{
-
-    if(!tdStatsHasValidSession()){
-
-      throw new Error('Session หมดอายุ');
-
-    }
-
-    if(!tdRiskResultState.summary){
-
-      throw new Error('Summary ยังไม่พร้อม');
-
-    }
-
-    const trendPayload =
-      tdRiskBuildTrendPayload(snapshot);
-
-    setStatus(
-
-      'tdRiskTrendStatus',
-
-      'กำลังโหลดข้อมูลย้อนหลัง...',
-
-      'info'
-
-    );
-
-    const result = await supabaseClient.rpc(
-
-      'teacher_get_orms_trend_session',
-
-      {
-
-        p_token:token,
-
-        p_filters:trendPayload
-
-      }
-
-    );
-
-    if(!isCurrentRequest()) return;
-
-    if(!tdStatsHasValidSession()){
-
-      throw new Error('Session หมดอายุ');
-
-    }
-
-    if(result.error) throw result.error;
-
-    const rows = result.data;
-
-    tdRiskValidateTrendRows(rows);
-
-    tdRiskValidateTrendAgainstSummary(
-
-      rows,
-
-      snapshot,
-
-      tdRiskResultState.summary
-
-    );
-
-    // เก็บข้อมูลจริงไว้ใน Memory
-
-    tdRiskTrendState.rows = rows;
-
-    tdRiskTrendState.filters = trendPayload;
-
-    try{
-
-      tdRiskRenderTrend();
-
-    }catch(chartError){
-
-      tdRiskDestroyTrendChart();
-
-      el('tdRiskTrendChartWrap')
-        .classList.add('hidden');
-
-      setStatus(
-
-        'tdRiskTrendStatus',
-
-        'โหลดข้อมูลสำเร็จ แต่สร้างกราฟไม่ได้',
-
-        'warn'
-
-      );
-
-      console.warn(
-
-        'Teacher Dashboard trend chart:',
-
-        chartError?.message || 'Unknown error'
-
-      );
-
-    }
-
-  }catch(error){
-
-    if(!isCurrentRequest()) return;
-
-    if(!tdStatsHasValidSession()){
-
-      throw error;
-
-    }
-
-    tdRiskResetTrend();
-
-    setStatus(
-
-      'tdRiskTrendStatus',
-
-      'ไม่สามารถแสดงแนวโน้มย้อนหลังได้ กรุณาประมวลผลใหม่',
-
-      'error'
-
-    );
-
-    console.warn(
-
-      'Teacher Dashboard trend:',
-
-      error?.code ||
-
-      error?.message ||
-
-      'Unknown error'
-
-    );
-
-  }
-
-}
-
-
-// =====================================================
 // 7. ล้างข้อมูล Trend
 // =====================================================
 
@@ -69409,18 +67945,13 @@ bindIfExists(
 
 // เมื่อเปลี่ยนตัวกรองอื่น
 
+for(const id of ['tdRiskMode','tdRiskYear','tdRiskTerm'])bindIfExists(id,'change',()=>tdRiskChangeReference(id));
+bindIfExists('tdRiskTeachingYear','change',()=>{if(tdRiskState.options)tdRiskFillTeachingTerms(tdRiskState.options);tdRiskUpdateFilterSummary();});
 [
-
-  'tdRiskYear',
-
-  'tdRiskTerm',
-
+  'tdRiskTeachingTerm',
   'tdRiskRoom',
-
   'tdRiskArea',
-
   'tdRiskType'
-
 ].forEach(id => {
 
   bindIfExists(
