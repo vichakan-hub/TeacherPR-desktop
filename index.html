@@ -3498,7 +3498,28 @@ td:first-child{
 
 #tdRiskResultSection .td-risk-kpi-top{grid-template-columns:repeat(3,minmax(0,1fr));}
 #tdRiskResultSection .td-risk-kpi-five{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px;}
-#tdRiskResultSection .td-risk-kpi-resolution{grid-template-columns:minmax(0,1fr);margin-top:12px;}
+#tdRiskResultSection .td-risk-flow-shell{container-type:inline-size;min-width:0;width:100%;margin-top:12px;}
+#tdRiskResultSection .td-risk-flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;align-items:stretch;}
+#tdRiskResultSection .td-risk-flow-card{position:relative;min-width:0;min-height:124px;display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--flow-edge);border-radius:17px;background:var(--flow-bg);color:var(--flow-ink);}
+#tdRiskResultSection .td-risk-flow-outstanding{--flow-bg:#fff1f2;--flow-edge:#fecdd3;--flow-ink:#be123c;}
+#tdRiskResultSection .td-risk-flow-pending{--flow-bg:#fffbeb;--flow-edge:#fde68a;--flow-ink:#b45309;}
+#tdRiskResultSection .td-risk-flow-resolved,#tdRiskResultSection .td-risk-flow-rate{--flow-bg:#f0fdf4;--flow-edge:#bbf7d0;--flow-ink:#15803d;}
+#tdRiskResultSection .td-risk-flow-rate{--flow-edge:#86efac;}
+#tdRiskResultSection .td-risk-flow-label{font-size:14px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;}
+#tdRiskResultSection .td-risk-flow-label span{font-size:16px;}
+#tdRiskResultSection .td-risk-flow-value{display:block;font:900 28px/1.15 'Sarabun',sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+#tdRiskResultSection .td-risk-flow-note{font-size:12px;color:#52667e;line-height:1.5;margin-top:auto;}
+#tdRiskResultSection .td-risk-flow-track{height:8px;border-radius:99px;background:#dce7e1;overflow:hidden;margin:4px 0 0;}
+#tdRiskResultSection .td-risk-flow-track span{display:block;height:100%;background:linear-gradient(90deg,#0f9d58,#22c55e);border-radius:99px;}
+#tdRiskResultSection .td-risk-flow-card:not(:last-child)::after{content:'';position:absolute;left:calc(100% + 21px);top:50%;transform:translate(-50%,-50%);width:24px;height:34px;background:#64748b;clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none;}
+@container (max-width:680px){
+ #tdRiskResultSection .td-risk-flow-grid{grid-template-columns:minmax(0,1fr);gap:36px;}
+ #tdRiskResultSection .td-risk-flow-card{min-height:95px;padding:12px 14px;}
+ #tdRiskResultSection .td-risk-flow-card:not(:last-child)::after{left:50%;top:calc(100% + 19px);transform:translate(-50%,-50%);width:34px;height:24px;clip-path:polygon(0 0,100% 0,50% 100%);}
+}
+
+@media(max-width:720px){#tdRiskResultSection .td-risk-flow-grid{grid-template-columns:minmax(0,1fr);gap:36px;}#tdRiskResultSection .td-risk-flow-card{min-height:95px;padding:12px 14px;}#tdRiskResultSection .td-risk-flow-card:not(:last-child)::after{left:50%;top:calc(100% + 19px);width:34px;height:24px;clip-path:polygon(0 0,100% 0,50% 100%);}}
+
 @media(max-width:1000px){#tdRiskResultSection .td-risk-kpi-five{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:720px){#tdRiskResultSection .td-risk-kpi-top,#tdRiskResultSection .td-risk-kpi-five{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}}
 /* ===== END TEACHER DASHBOARD RISK KPI ===== */
@@ -18321,30 +18342,7 @@ style="
 
 
       </div>
-<div class="td-risk-kpi-grid td-risk-kpi-resolution">
-<!-- อัตราการแก้สำเร็จ -->
-
-      <div class="td-risk-kpi green">
-
-        <div class="td-risk-kpi-icon">✓</div>
-
-        <div class="td-risk-kpi-label">
-          อัตราการแก้ผลการเรียนสำเร็จ
-        </div>
-
-        <div id="tdRiskKpiResolutionRate"
-             class="td-risk-kpi-value">—</div>
-
-        <div id="tdRiskKpiResolutionSub"
-             class="td-risk-kpi-sub">
-
-          แก้สำเร็จ / รายการกลุ่มเสี่ยงทั้งหมด
-
-        </div>
-
-      </div>
-
-    </div>
+<div class="td-risk-flow-shell" id="tdRiskKpiFlow" aria-label="สถานะการแก้ไขผลการเรียน"><div class="td-risk-flow-grid"><div class="td-risk-flow-card td-risk-flow-outstanding"><div class="td-risk-flow-label"><span aria-hidden="true">🚨</span> คงค้าง</div><strong class="td-risk-flow-value" data-flow="outstanding" id="tdRiskKpiOutstanding">—</strong><div class="td-risk-flow-note">รวมรายการรออนุมัติ</div></div><div class="td-risk-flow-card td-risk-flow-pending"><div class="td-risk-flow-label"><span aria-hidden="true">⏳</span> รออนุมัติ</div><strong class="td-risk-flow-value" data-flow="pending" id="tdRiskKpiPending">—</strong><div class="td-risk-flow-note">ส่วนหนึ่งของยอดคงค้าง</div></div><div class="td-risk-flow-card td-risk-flow-resolved"><div class="td-risk-flow-label"><span aria-hidden="true">✅</span> แก้สำเร็จ</div><strong class="td-risk-flow-value" data-flow="resolved" id="tdRiskKpiResolved">—</strong><div class="td-risk-flow-note">รายการที่แก้ไขสำเร็จแล้ว</div></div><div class="td-risk-flow-card td-risk-flow-rate"><div class="td-risk-flow-label"><span aria-hidden="true">📈</span> อัตราการแก้ไขสำเร็จ</div><strong class="td-risk-flow-value" data-flow="rate" id="tdRiskKpiResolutionRate">—</strong><div class="td-risk-flow-track" aria-hidden="true"><span data-flow="bar" id="tdRiskKpiResolutionBar" style="width:0%"></span></div><div class="td-risk-flow-note" data-flow="note" id="tdRiskKpiResolutionSub">รอประมวลผลข้อมูล</div></div></div></div>
 
 
     <div class="small" style="margin-top:14px;">
@@ -26646,6 +26644,9 @@ function tdRiskRenderKpis(){
 
   const items = {
     tdRiskKpiReported: summary.reported_records,
+    tdRiskKpiOutstanding: summary.outstanding_records,
+    tdRiskKpiPending: summary.pending_records,
+    tdRiskKpiResolved: summary.resolved_records,
     tdRiskKpiStudents:
       summary.total_risk_students,
 
@@ -26695,9 +26696,7 @@ function tdRiskRenderKpis(){
 
     'tdRiskKpiResolutionRate',
 
-    total > 0
-      ? `${tdStatsFmtNumber(resolutionRate)}%`
-      : '—'
+    `${tdStatsFmtNumber(resolutionRate)}%`
 
   );
 
@@ -26706,12 +26705,14 @@ function tdRiskRenderKpis(){
 
     'tdRiskKpiResolutionSub',
 
-    `แก้สำเร็จ ${tdStatsFmtInt(resolved)} / ${
+    `${tdStatsFmtInt(resolved)} จาก ${
       tdStatsFmtInt(total)
     } รายการ`
 
   );
 
+
+  el('tdRiskKpiResolutionBar').style.width = `${Math.max(0,Math.min(100,resolutionRate))}%`;
 
   tdStatsSetText(
 
@@ -26797,6 +26798,9 @@ function tdRiskResetResult(){
   [
 
     'tdRiskKpiReported',
+    'tdRiskKpiOutstanding',
+    'tdRiskKpiPending',
+    'tdRiskKpiResolved',
     'tdRiskKpiStudents',
 
     'tdRiskKpiRecords',
@@ -26824,7 +26828,7 @@ function tdRiskResetResult(){
 
     'tdRiskKpiResolutionSub',
 
-    'แก้สำเร็จ / รายการกลุ่มเสี่ยงทั้งหมด'
+    'รอประมวลผลข้อมูล'
 
   );
 
@@ -26846,6 +26850,8 @@ function tdRiskResetResult(){
 
   );
 
+
+  el('tdRiskKpiResolutionBar').style.width = '0%';
 
   el('tdRiskOpenFilterBtn').disabled = false;
 
