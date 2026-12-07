@@ -18042,7 +18042,7 @@ style="
       <fieldset id="tdRiskFilterFields" disabled>
 
         <div class="td-risk-filter-grid">
-          <div class="td-risk-field full"><label for="tdRiskMode">รูปแบบการนับ</label><select id="tdRiskMode" class="std"><option value="cumulative">สะสมตามช่วงชั้น</option><option value="year">เฉพาะปีอ้างอิง</option><option value="history">ประวัติการสอนย้อนหลัง 3 ปี</option></select></div>
+          <div class="td-risk-field full"><label for="tdRiskMode">รูปแบบการนับ</label><select id="tdRiskMode" class="std"><option value="year">เฉพาะปีอ้างอิง</option><option value="cumulative">สะสมตามช่วงชั้น</option><option value="history">ประวัติการสอนย้อนหลัง 3 ปี</option></select></div>
 
 
           <!-- ปีการศึกษา -->
@@ -26208,7 +26208,7 @@ function tdRiskToken(){return String(state.teacherSessionToken||'').trim();}
 function tdRiskSameFilters(x,y){return x&&Object.keys(x).length===Object.keys(y).length&&Object.keys(y).every(k=>JSON.stringify(x[k])===JSON.stringify(y[k]));}
 function tdRiskReadScope(){
  const v=id=>el(id).value;
- return {p_year:Number(v('tdRiskYear'))||null,p_term:Number(v('tdRiskTerm'))||null,p_count_mode:v('tdRiskMode')||'cumulative',p_filters:{},p_teaching_year:null,p_teaching_term:null};
+ return {p_year:Number(v('tdRiskYear'))||null,p_term:Number(v('tdRiskTerm'))||null,p_count_mode:v('tdRiskMode')||'year',p_filters:{},p_teaching_year:null,p_teaching_term:null};
 }
 function tdRiskFillRefTerms(d,selected=''){
  const y=Number(el('tdRiskYear').value),terms=d.reference_periods.filter(p=>p.academic_year===y).map(p=>p.term).sort((a,b)=>b-a);
@@ -26275,7 +26275,7 @@ function tdRiskEnsureOptions(){
  if(!el('tdRiskFilterOverlay')?.open||tdRiskState.loading)return;
  if(tdRiskState.options&&tdRiskState.token===tdRiskToken()&&Date.now()-tdRiskState.loadedAt<300000){tdRiskSyncOptions();return;}
  tdRiskState.options=null;
- tdRiskFetchOptions({p_year:null,p_term:null,p_count_mode:'cumulative',p_filters:{},p_teaching_year:null,p_teaching_term:null});
+ tdRiskFetchOptions({p_year:null,p_term:null,p_count_mode:'year',p_filters:{},p_teaching_year:null,p_teaching_term:null});
 }
 function tdRiskChangeReference(id){
  const old=tdRiskState.options;if(!old||tdRiskState.loading)return;
@@ -26400,7 +26400,7 @@ function tdRiskReset(){
   tdRiskState.loading=false;
   tdRiskState.token=null;
   tdRiskState.loadedAt=0;
-  el('tdRiskMode').value='cumulative';
+  el('tdRiskMode').value='year';
   tdRiskState.confirmedFilters = null;
 
 
